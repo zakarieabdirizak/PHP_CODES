@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>AJAX JSON Example</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body>
+
+    <input type="text" id="name" placeholder="Enter your name">
+    <button id="submit">Submit</button>
+    <div id="result"></div>
+    <script>
+        $("#submit").click(function () {
+            let name = $("#name").val();
+            $.post("process.php", {
+                name: name
+            }, function (response) {
+                if (response.status == "success") {
+                    $("#result").html(response.message);
+                } else {
+                    $("#result").html(response.message);
+                }
+            }, "json");
+        });
+
+        $.post("process.php", {
+            name: "Bashir"
+        })
+            .done(function (response) {
+                console.log("Success!");
+                console.log(response)
+            });
+
+        $.post("process.php", {
+            name: "Bashir"
+        })
+            .fail(function (error) {
+                console.log("Something went wrong!");
+            });
+
+        $.post("process.php", {
+            name: "Bashir"
+        })
+            .done(function (response) {
+                console.log("Success!");
+            })
+            .fail(function () {
+                console.log("Error!");
+            })
+            .always(function () {
+                console.log("Request finished!");
+            });
+    </script>
+
+</body>
+
+</html>

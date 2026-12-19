@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AJAX POST Example</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <h2>Send Data to PHP</h2>
+    <input type="text" id="username" placeholder="Enter your name">
+    <button id="sendBtn">Send</button>
+    <p id="result"></p>
+    <script>
+        $("#sendBtn").on("click", function() {
+            let name = $("#username").val();
+            $.post("save.php", {
+                username: name
+            }, function(response) {
+                $("#result").html(response);
+            });
+        });
+    </script>
+</body>
+</html>

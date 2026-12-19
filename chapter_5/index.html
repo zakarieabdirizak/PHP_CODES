@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>jQuery AJAX Practice</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+
+    <h2>AJAX with jQuery and PHP</h2>
+    <button id="loadBtn">Load Message</button>
+    <p id="result"></p>
+
+    <script>
+        $("#loadBtn").on("click", function() {
+            $.get("message.php", function(data) {
+                $("#result").text(data);
+            });
+        });
+    </script>
+
+</body>
+</html>

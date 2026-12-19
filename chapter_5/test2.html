@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AJAX States</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+    <input type="text" id="name" placeholder="Enter name">
+    <button id="submit">Submit</button>
+    <p id="result"></p>
+    <p id="loading"></p>
+    <script>
+        $("#submit").click(function() {
+            $("#loading").html("Loading...");
+            let name =  $("#name").val();
+            $.post("process2.php", {
+                name: name
+            }, function(response){
+                if (response.status == "success") {
+                    $("#result").html(response.message);
+                } else {
+                    $("#result").html(response.message);
+                }
+            }, "json")
+            .done(function(response) {
+                $("#result").html(response.message);
+                console.log(name);
+            })
+            .fail(function() {
+                $("#result").html("Server Error!");
+                console.log("Something Error");
+            })
+            .always(function() {
+                $("#loading").html("Request finished");
+                console.log("Request finished!")
+            });
+        });
+    </script>
+</body>
+</html>
